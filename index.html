@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Far from home live wallpaper</title>
+<meta name="claude:search" content="An animated live wallpaper in deep navy and gold. A woman with long straight hair, a white t-shirt, yoga pants and white running shoes stands with her back to the viewer, watching an airplane cross a starry, moonlit dusk sky while she thinks of a home far away. The quote about a day without a plan glows across the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1c2e;--gold:#d2b47a;--gold2:#b8975c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--navy);overflow:hidden}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--gold)}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.quote{position:fixed;top:max(7vh,28px);left:0;right:0;margin:auto;width:min(92vw,900px);text-align:center;z-index:3}
+.quote p{margin:0;font-weight:800;font-size:clamp(24px,5.2vmin,54px);line-height:1.12;color:var(--gold);text-shadow:0 0 24px rgba(210,180,122,.25)}
+.quote p span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1s,transform 1s,filter 1s}
+.quote p span.in{opacity:1;transform:none;filter:none}
+.quote i{display:block;width:72px;height:2px;margin:clamp(14px,2.4vmin,24px) auto 0;background:var(--gold);opacity:0;transition:opacity 1.5s 1s}
+.quote.done i{opacity:.8}
+#lady{position:fixed;left:44%;bottom:0;height:min(72vh,150vw);transform:translateX(-23%);z-index:2;overflow:visible}
+#fs{position:fixed;right:16px;bottom:16px;z-index:4;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(210,180,122,.5);background:rgba(15,28,46,.6);color:var(--gold);font:600 14px Montserrat,sans-serif;cursor:pointer;opacity:.75;transition:opacity .6s}
+#fs:hover,#fs:focus-visible{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
+body.story .quote{top:15vh}body.story #lady{bottom:7vh;height:64vh}
+body.idle #fs{opacity:0;pointer-events:none}
+/* lady animation */
+.hair{transform-origin:100px 20px;animation:sway 6s ease-in-out infinite}
+.body{transform-origin:100px 500px;animation:breathe 4.5s ease-in-out infinite}
+.dot{opacity:0;animation:dot 6s ease-in-out infinite}
+.d2{animation-delay:.5s}.d3{animation-delay:1s}
+.bubble{transform-origin:250px -110px;animation:float 7s ease-in-out infinite}
+.win{animation:win 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:skewX(-1.2deg)}50%{transform:skewX(1.4deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.006)}}
+@keyframes dot{0%{opacity:0}20%,80%{opacity:.9}100%{opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes win{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hair,.body,.dot,.bubble,.win{animation:none}.dot{opacity:.8}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div class="quote" id="quote">
+  <p id="qtext">A day without a plan is like coming to a war without a weapon.</p>
+  <i></i>
+</div>
+
+<svg id="lady" viewBox="0 -190 440 710" aria-label="A woman seen from behind, thinking of home">
+  <defs>
+    <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#7a5a47"/><stop offset=".7" stop-color="#a77d62"/><stop offset="1" stop-color="#d9ad85"/></linearGradient>
+    <linearGradient id="shirt" x1="0" x2="1"><stop offset="0" stop-color="#bfc4cc"/><stop offset=".6" stop-color="#eef0f3"/><stop offset="1" stop-color="#fff6e6"/></linearGradient>
+    <linearGradient id="pants" x1="0" x2="1"><stop offset="0" stop-color="#14161c"/><stop offset=".7" stop-color="#22252e"/><stop offset="1" stop-color="#3a3530"/></linearGradient>
+    <linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#0d0a08"/><stop offset=".75" stop-color="#241911"/><stop offset="1" stop-color="#5a4128"/></linearGradient>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="homeglow"><stop offset="0" stop-color="#f5d79a" stop-opacity=".45"/><stop offset="1" stop-color="#f5d79a" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- thought of home -->
+  <g fill="#d2b47a">
+    <circle class="dot d1" cx="138" cy="0" r="4"/>
+    <circle class="dot d2" cx="156" cy="-24" r="6"/>
+    <circle class="dot d3" cx="180" cy="-50" r="8"/>
+  </g>
+  <g class="bubble">
+    <circle cx="250" cy="-110" r="74" fill="url(#homeglow)"/>
+    <circle cx="250" cy="-110" r="58" fill="#0f1c2e" fill-opacity=".85" stroke="#d2b47a" stroke-width="2"/>
+    <circle cx="250" cy="-110" r="66" fill="none" stroke="#d2b47a" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+    <!-- house -->
+    <g fill="none" stroke="#d2b47a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M222 -108 L250 -134 L278 -108"/>
+      <path d="M228 -113 V-82 H272 V-113"/>
+      <path d="M264 -128 V-138 H270 V-122"/>
+      <path d="M246 -82 V-96 H256 V-82"/>
+    </g>
+    <rect class="win" x="233" y="-106" width="9" height="9" fill="#f5d79a"/>
+    <rect class="win" x="259" y="-106" width="9" height="9" fill="#f5d79a" style="animation-delay:1.1s"/>
+    <text x="250" y="-66" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#d2b47a">HOME</text>
+  </g>
+
+  <!-- the lady, back view -->
+  <ellipse cx="100" cy="512" rx="70" ry="9" fill="url(#shadow)"/>
+  <g class="body">
+    <!-- arms -->
+    <path d="M37 158 L57 164 L53 238 L51 292 Q46 306 39 296 L37 238 Z" fill="url(#skin)"/>
+    <path d="M163 158 L143 164 L147 238 L149 292 Q154 306 161 296 L163 238 Z" fill="url(#skin)"/>
+    <!-- yoga pants -->
+    <path d="M64 234 L136 234 Q143 268 138 300 L128 400 Q124 442 121 484 L106 484 Q104 420 102 330 L100 302 L98 330 Q96 420 94 484 L79 484 Q76 442 72 400 L62 300 Q57 268 64 234 Z" fill="url(#pants)"/>
+    <path d="M100 252 V300" stroke="#0a0b0f" stroke-width="1.5"/>
+    <path d="M131 300 Q127 380 117 480" stroke="#d2b47a" stroke-opacity=".25" stroke-width="1.5" fill="none"/>
+    <!-- running shoes -->
+    <path d="M78 482 Q74 504 79 510 L96 510 Q100 504 96 482 Z" fill="#ffffff"/>
+    <path d="M104 482 Q100 504 105 510 L122 510 Q127 504 122 482 Z" fill="#ffffff"/>
+    <path d="M77 505 H97 M104 505 H124" stroke="#ffffff" stroke-width="3"/>
+    <path d="M84 486 V496 M113 486 V496" stroke="#dcdcdc" stroke-width="2" stroke-linecap="round"/>
+    <path d="M76 509 Q87 514 98 509 M103 509 Q114 514 125 509" stroke="#d9dce0" stroke-width="2" fill="none"/>
+    <!-- white t-shirt -->
+    <path d="M88 88 Q100 94 112 88 L140 96 Q155 102 159 120 L166 158 L144 165 L139 140 L137 238 Q100 245 63 238 L61 140 L56 165 L34 158 L41 120 Q45 102 60 96 Z" fill="url(#shirt)"/>
+    <path d="M100 100 Q103 170 99 236" stroke="#c6cad1" stroke-width="1.2" fill="none" opacity=".7"/>
+    <path d="M62 140 Q64 190 64 236 M138 140 Q136 190 136 236" stroke="#aeb3bb" stroke-width="1" fill="none" opacity=".6"/>
+    <!-- neck -->
+    <path d="M90 70 H110 V90 Q100 95 90 90 Z" fill="url(#skin)"/>
+    <!-- head and long straight hair (back view) -->
+    <ellipse cx="100" cy="46" rx="27" ry="30" fill="url(#hair)"/>
+    <g class="hair">
+      <path d="M73 44 Q72 16 100 15 Q128 16 127 44 L131 118 Q134 160 130 190 Q116 196 100 194 Q84 196 70 190 Q66 160 69 118 Z" fill="url(#hair)"/>
+      <path d="M86 30 Q82 110 80 188 M94 24 Q92 110 92 192 M106 24 Q108 110 108 192 M116 30 Q120 110 121 188" stroke="#4a3522" stroke-width="1" fill="none" opacity=".55"/>
+      <path d="M122 40 Q127 110 126 186" stroke="#8a6a44" stroke-width="1.4" fill="none" opacity=".6"/>
+    </g>
+  </g>
+</svg>
+
+<button id="fs" type="button">Full screen</button>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// quote word reveal
+const q = document.getElementById('qtext');
+q.innerHTML = q.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
+const spans = [...q.children];
+spans.forEach((s, i) => setTimeout(() => s.classList.add('in'), reduce ? 0 : 400 + i * 180));
+setTimeout(() => document.getElementById('quote').classList.add('done'), reduce ? 0 : 400 + spans.length * 180);
+
+// full screen button + auto-hide
+const fs = document.getElementById('fs');
+fs.addEventListener('click', () => {
+  const el = document.documentElement;
+  (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.())?.catch?.(() => {});
+});
+let idleT;
+const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 3000); };
+['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, wake));
+wake();
+const qs = new URLSearchParams(location.search);
+if (qs.has('clean')) fs.remove();
+if (qs.has('story')) document.body.classList.add('story');
+
+// sky
+const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+let W, H, dpr, stars = [], city = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(W * H / 4200);
+  stars = Array.from({length: n}, () => ({x: rnd(0, W), y: rnd(0, H * .66) ** 1.08, r: rnd(.3, 1.4), p: rnd(0, 6.3), s: rnd(.6, 2), g: Math.random() < .3}));
+  city = Array.from({length: Math.round(W / 9)}, () => ({x: rnd(0, W), d: rnd(0, 4), p: rnd(0, 6.3), w: Math.random() < .25}));
+}
+addEventListener('resize', resize); resize();
+
+const plane = new Path2D('M-58 -2 Q-60 -6 -52 -6 L48 -6 Q60 -5 65 0 Q60 4 48 4 L-50 4 Q-58 4 -58 -2 Z M-50 -6 L-63 -25 L-55 -25 L-36 -6 Z M8 2 L-14 24 L-5 24 L22 2 Z M4 -4 L-8 -15 L-2 -15 L14 -4 Z M-50 0 L-61 8 L-55 8 L-42 0 Z');
+const trail = [];
+let shoot = null, last = 0;
+const PERIOD = 24; // seconds per flight
+
+function frame(ms) {
+  const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
+  const hz = H * .7; // horizon
+  // sky gradient
+  const g = cx.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, '#09131f'); g.addColorStop(.55, '#0f1c2e'); g.addColorStop(.9, '#1d2a40'); g.addColorStop(1, '#3a3a48');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, hz + 1);
+  // horizon glow
+  const hg = cx.createRadialGradient(W * .5, hz, 0, W * .5, hz, Math.max(W, H) * .6);
+  hg.addColorStop(0, 'rgba(210,180,122,.32)'); hg.addColorStop(.35, 'rgba(210,180,122,.08)'); hg.addColorStop(1, 'rgba(210,180,122,0)');
+  cx.fillStyle = hg; cx.fillRect(0, 0, W, hz);
+
+  // faint orbit lines, a nod to the globe motif
+  cx.save(); cx.translate(W * .5, hz); cx.strokeStyle = 'rgba(210,180,122,.08)'; cx.lineWidth = 1;
+  const R = Math.max(W, H) * .55;
+  for (let i = 0; i < 3; i++) { cx.beginPath(); cx.ellipse(0, 0, R * (1 - i * .22), R * .32 * (1 - i * .22), 0, Math.PI, 2 * Math.PI); cx.stroke(); }
+  cx.setLineDash([2, 8]); cx.beginPath(); cx.ellipse(0, 0, R * .9, R * .62, 0, Math.PI, 2 * Math.PI); cx.stroke(); cx.setLineDash([]);
+  cx.restore();
+
+  // stars
+  for (const s of stars) {
+    const a = reduce ? .7 : .45 + .55 * Math.sin(t * s.s + s.p) ** 2;
+    cx.globalAlpha = a * (1 - s.y / hz * .6);
+    cx.fillStyle = s.g ? '#e7cf9c' : '#f3f1ea';
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+
+  // moon
+  const mr = Math.max(18, Math.min(W, H) * .045), mx = W * .8, my = Math.max(hz * .36, H * .22);
+  const mg = cx.createRadialGradient(mx, my, mr * .8, mx, my, mr * 5);
+  mg.addColorStop(0, 'rgba(245,225,180,.28)'); mg.addColorStop(1, 'rgba(245,225,180,0)');
+  cx.fillStyle = mg; cx.beginPath(); cx.arc(mx, my, mr * 5, 0, 7); cx.fill();
+  const mf = cx.createRadialGradient(mx - mr * .3, my - mr * .3, 0, mx, my, mr);
+  mf.addColorStop(0, '#fbf1d8'); mf.addColorStop(1, '#e3c88f');
+  cx.fillStyle = mf; cx.beginPath(); cx.arc(mx, my, mr, 0, 7); cx.fill();
+  cx.fillStyle = 'rgba(180,150,100,.28)';
+  for (const [a, b, r] of [[-.3, -.2, .18], [.25, .1, .24], [-.1, .4, .12], [.4, -.35, .1]]) { cx.beginPath(); cx.arc(mx + a * mr, my + b * mr, r * mr, 0, 7); cx.fill(); }
+
+  // shooting star
+  if (!reduce && !shoot && Math.random() < dt / 9) shoot = {x: rnd(W * .1, W * .9), y: rnd(H * .05, H * .3), v: rnd(500, 800), life: 0};
+  if (shoot) {
+    shoot.life += dt;
+    const k = shoot.life * shoot.v, x = shoot.x - k, y = shoot.y + k * .45;
+    const sg = cx.createLinearGradient(x, y, x + 90, y - 40);
+    sg.addColorStop(0, 'rgba(245,225,180,.9)'); sg.addColorStop(1, 'rgba(245,225,180,0)');
+    cx.strokeStyle = sg; cx.lineWidth = 1.5; cx.globalAlpha = Math.max(0, 1 - shoot.life / .9);
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 90, y - 40); cx.stroke(); cx.globalAlpha = 1;
+    if (shoot.life > .9) shoot = null;
+  }
+
+  // airplane: right to left, climbing
+  const S = Math.min(W, H) / 1500 + .22;
+  const ph = reduce ? .45 : (t % PERIOD) / PERIOD;
+  const px = W + 160 * S - ph * (W + 320 * S);
+  const py = hz * .62 - ph * hz * .38 - Math.sin(ph * Math.PI) * hz * .06;
+  if (ph < .02) trail.length = 0;
+  trail.push({x: px + 55 * S, y: py - 1 * S, t});
+  while (trail.length && t - trail[0].t > 6) trail.shift();
+  cx.lineCap = 'round';
+  for (let i = 1; i < trail.length; i++) {
+    const a = trail[i], b = trail[i - 1], age = (t - a.t) / 6;
+    cx.strokeStyle = `rgba(232,220,196,${.32 * (1 - age)})`;
+    cx.lineWidth = (1.2 + age * 5) * S;
+    cx.beginPath(); cx.moveTo(b.x, b.y); cx.lineTo(a.x, a.y); cx.stroke();
+  }
+  cx.save(); cx.translate(px, py); cx.rotate(.12); cx.scale(-S, S);
+  cx.shadowColor = 'rgba(210,180,122,.6)'; cx.shadowBlur = 14;
+  cx.fillStyle = '#d2b47a'; cx.fill(plane);
+  cx.shadowBlur = 0;
+  // windows
+  cx.fillStyle = 'rgba(15,28,46,.7)';
+  for (let i = -40; i < 44; i += 7) cx.fillRect(i, -3, 3, 2);
+  // nav lights
+  const blink = Math.floor(t * 1.4) % 2 === 0, strobe = (t * 1.1) % 1 < .08;
+  cx.fillStyle = blink ? '#ff4b4b' : 'rgba(255,75,75,.2)'; cx.beginPath(); cx.arc(-8, -8, 2.4, 0, 7); cx.fill();
+  if (strobe) { cx.fillStyle = '#fff'; cx.shadowColor = '#fff'; cx.shadowBlur = 18; cx.beginPath(); cx.arc(-12, 24, 3, 0, 7); cx.fill(); cx.beginPath(); cx.arc(-62, -25, 2.4, 0, 7); cx.fill(); }
+  cx.restore();
+
+  // ground
+  const gg = cx.createLinearGradient(0, hz, 0, H);
+  gg.addColorStop(0, '#16233a'); gg.addColorStop(1, '#070d16');
+  cx.fillStyle = gg; cx.fillRect(0, hz, W, H - hz);
+  cx.fillStyle = 'rgba(210,180,122,.35)'; cx.fillRect(0, hz, W, 1);
+
+  // distant city lights on the horizon
+  for (const c of city) {
+    const a = reduce ? .7 : .4 + .6 * Math.sin(t * .8 + c.p) ** 2;
+    cx.fillStyle = c.w ? `rgba(255,248,235,${a})` : `rgba(230,190,120,${a})`;
+    cx.fillRect(c.x, hz - 1 - c.d, 1.6, 1.6);
+  }
+
+  // runway in perspective with chasing approach lights
+  const vx = W * .5, rw = Math.min(W * .9, 900);
+  cx.strokeStyle = 'rgba(210,180,122,.18)'; cx.lineWidth = 1;
+  cx.beginPath(); cx.moveTo(vx - 6, hz + 2); cx.lineTo(vx - rw * .5, H); cx.moveTo(vx + 6, hz + 2); cx.lineTo(vx + rw * .5, H); cx.stroke();
+  const N = 14;
+  for (let i = 0; i < N; i++) {
+    const f = ((i / N) ** 2), y = hz + 2 + f * (H - hz), half = 6 + f * (rw * .5 - 6);
+    const on = reduce || ((Math.floor(t * 6) % N) === (N - 1 - i));
+    const r = .8 + f * 3;
+    cx.fillStyle = on ? 'rgba(255,240,210,.95)' : 'rgba(210,180,122,.35)';
+    cx.beginPath(); cx.arc(vx - half, y, r, 0, 7); cx.arc(vx + half, y, r, 0, 7); cx.fill();
+    if (i % 2) { cx.fillStyle = 'rgba(210,180,122,.12)'; cx.fillRect(vx - .6 - f * 2, y, 1.2 + f * 4, 1 + f * 14); }
+  }
+
+  // foreground ridge where she stands
+  cx.fillStyle = '#060b13';
+  cx.beginPath(); cx.moveTo(0, H);
+  cx.lineTo(0, H * .93);
+  cx.quadraticCurveTo(W * .25, H * .9, W * .5, H * .935);
+  cx.quadraticCurveTo(W * .78, H * .965, W, H * .92);
+  cx.lineTo(W, H); cx.fill();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
