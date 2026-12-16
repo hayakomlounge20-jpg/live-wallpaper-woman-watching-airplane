@@ -157,7 +157,8 @@ addEventListener('resize', resize); resize();
 const plane = new Path2D('M-58 -2 Q-60 -6 -52 -6 L48 -6 Q60 -5 65 0 Q60 4 48 4 L-50 4 Q-58 4 -58 -2 Z M-50 -6 L-63 -25 L-55 -25 L-36 -6 Z M8 2 L-14 24 L-5 24 L22 2 Z M4 -4 L-8 -15 L-2 -15 L14 -4 Z M-50 0 L-61 8 L-55 8 L-42 0 Z');
 const trail = [];
 let shoot = null, last = 0;
-const PERIOD = 24; // seconds per flight
+const STORY = qs.has('story');
+const PERIOD = STORY ? 10 : 24; // seconds per flight
 
 function frame(ms) {
   const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
@@ -211,10 +212,11 @@ function frame(ms) {
   }
 
   // airplane: right to left, climbing
-  const S = Math.min(W, H) / 1500 + .22;
+  const S = STORY ? W / 520 + .1 : Math.min(W, H) / 1500 + .22;
   const ph = reduce ? .45 : (t % PERIOD) / PERIOD;
   const px = W + 160 * S - ph * (W + 320 * S);
-  const py = hz * .62 - ph * hz * .38 - Math.sin(ph * Math.PI) * hz * .06;
+  const py = STORY ? H * (.56 - ph * .2) - Math.sin(ph * Math.PI) * H * .03
+                   : hz * .62 - ph * hz * .38 - Math.sin(ph * Math.PI) * hz * .06;
   if (ph < .02) trail.length = 0;
   trail.push({x: px + 55 * S, y: py - 1 * S, t});
   while (trail.length && t - trail[0].t > 6) trail.shift();
