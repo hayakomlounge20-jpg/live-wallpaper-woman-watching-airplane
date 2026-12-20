@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stay calm and smile, ATLORDER style</title>
-<meta name="claude:search" content="An animated navy-and-gold wallpaper with a quote about staying calm when criticized. A gold line-art diagram shows a grumpy critic cloud drifting toward a smiling center node, which sends it a heart until the cloud turns gold and smiles, while a globe turns, a plane circles and numbered steps light up. Brand-card style live wallpaper with spaced gold capitals.">
+<meta name="claude:search" content="An animated navy-and-gold wallpaper with a quote about staying calm when criticized. A gold line-art diagram shows a grumpy critic cloud drifting toward a calm, smiling woman with a coffee, who sends it a heart until the cloud turns gold and smiles, while a globe turns, a plane circles and numbered steps light up. Brand-card style live wallpaper with spaced gold capitals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ main{position:fixed;inset:0;z-index:1;display:grid;grid-template:"l s" 1fr "st s
   </section>
 
   <section id="stage" aria-label="Diagram: a critic cloud turns happy around you">
-    <svg id="lady" viewBox="0 0 220 520" aria-label="A chill woman in sunglasses with coffee, making a peace sign">
+    <svg id="lady" viewBox="0 0 220 520" aria-label="A calm, smiling woman holding a coffee">
       <defs>
         <linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#c4936f"/><stop offset="1" stop-color="#e0b48e"/></linearGradient>
         <linearGradient id="tee" x1="0" x2="1"><stop offset="0" stop-color="#dfe2e7"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e6df"/></linearGradient>
@@ -128,24 +128,18 @@ main{position:fixed;inset:0;z-index:1;display:grid;grid-template:"l s" 1fr "st s
         <path d="M68 118 Q100 112 132 118 L158 128 Q168 134 168 150 L162 178 L146 174 L142 160 L141 262 Q100 270 59 262 L58 160 L54 174 L38 178 L32 150 Q32 134 42 128 Z" fill="url(#tee)"/>
         <path d="M86 117 Q100 130 114 117" stroke="#b8bdc5" stroke-width="2" fill="none"/>
         <path d="M60 170 Q62 220 61 258 M140 170 Q138 220 139 258" stroke="#c9cdd3" stroke-width="1.2" fill="none"/>
-        <!-- peace sign arm -->
-        <g class="peace">
-          <path d="M155 172 L174 214 L186 150" fill="none" stroke="url(#sk)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M182 138 L175 106 M192 138 L200 107" stroke="url(#sk)" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="187" cy="142" r="11" fill="url(#sk)"/>
-          <path d="M181 146 q6 4 12 0" stroke="#a8795a" stroke-width="1.6" fill="none"/>
-        </g>
+        <!-- relaxed arm -->
+        <path d="M156 172 L163 228 L160 262" fill="none" stroke="url(#sk)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="160" cy="268" r="9" fill="url(#sk)"/>
         <!-- neck + face -->
         <path d="M91 96 H109 V118 Q100 124 91 118 Z" fill="#c99872"/>
         <g class="head">
           <ellipse cx="100" cy="72" rx="26" ry="31" fill="url(#sk)"/>
           <path d="M72 66 Q72 32 100 32 Q128 32 128 66 Q122 46 104 42 Q96 52 76 58 Z" fill="url(#hr)"/>
           <path d="M75 62 Q70 140 64 198 Q74 204 83 194 Q82 130 84 88 Z M125 62 Q130 140 136 198 Q126 204 117 194 Q118 130 116 88 Z" fill="url(#hr)"/>
-          <rect x="78" y="62" width="19" height="14" rx="6" fill="#0d1726" stroke="#d2b47a" stroke-width="2"/>
-          <rect x="103" y="62" width="19" height="14" rx="6" fill="#0d1726" stroke="#d2b47a" stroke-width="2"/>
-          <path d="M97 67 H103" stroke="#d2b47a" stroke-width="2"/>
-          <path class="glint" d="M82 66 L87 66 M107 66 L112 66" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M88 86 Q100 99 112 86 Z" fill="#fff" stroke="#7a3d2e" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M82 70 Q88 64 94 70 M106 70 Q112 64 118 70" stroke="#3a2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M81 59 Q88 55 95 58 M105 58 Q112 55 119 59" stroke="#2a1d13" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M90 85 Q100 95 110 85" stroke="#9a4a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
           <circle cx="80" cy="84" r="4.5" fill="#e88f84" opacity=".45"/><circle cx="120" cy="84" r="4.5" fill="#e88f84" opacity=".45"/>
         </g>
       </g>
@@ -331,7 +325,7 @@ function frame(ms) {
   if (critic !== frame.cr) { frame.cr = critic; const m = $('mode'); m.textContent = critic ? 'CRITIC NEARBY…' : 'CHILL MODE: ON'; m.style.color = critic ? '#8a95a8' : ''; }
   // heart from core to cloud
   const hp = (u - 6.6) / 1.2;
-  const lb = $('lady').getBoundingClientRect(), fx = lb.left + lb.width * 190 / 220, fy = lb.top + lb.height * 100 / 520;
+  const lb = $('lady').getBoundingClientRect(), fx = lb.left + lb.width * 100 / 220, fy = lb.top + lb.height * 160 / 520;
   if (hp > 0 && hp < 1) { const e = ease(hp); heart(mix(fx, x, e) + Math.sin(e * Math.PI) * S * .05, mix(fy, y, e) - Math.sin(e * Math.PI) * S * .05, s * (1.3 + Math.sin(hp * Math.PI) * .7), 1 - seg(hp, .85, 1)); }
   // sparkles once happy
   const sp = u - 9;
