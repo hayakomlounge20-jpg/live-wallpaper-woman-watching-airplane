@@ -10,3 +10,13 @@ An animated navy-and-gold live wallpaper. A woman with long straight hair, weari
 | `macbook-still.jpg`, `story-still.jpg` | Still images of each version. |
 
 macOS can't use a video as a wallpaper without help. Use a video wallpaper app, or Plash to show `index.html`.
+
+## Stay calm and smile (`smile/`)
+
+A second, cheerful MacBook wallpaper. A grumpy rain cloud drifts toward a smiling sun. The sun winks and sends it a heart, the cloud turns happy, hearts float up, a rainbow appears and the flowers bounce. The quote: *"When someone criticizes you for no reason, it comes from insecurity or a lack of self-acceptance. Stay calm, smile, and never lower yourself to the level of small-minded people, no matter how big they think they are."*
+
+| File | What it is |
+| --- | --- |
+| `smile/index.html` | The live animated version. |
+| `smile/smile-macbook-2560x1600.mp4` | A 16-second looping video at MacBook M1 screen size. |
+| `smile/smile-macbook-still.jpg` | A still image. |

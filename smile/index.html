@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay calm and smile wallpaper</title>
+<meta name="claude:search" content="An animated desktop wallpaper in navy and gold with a quote about staying calm when criticized. A grumpy rain cloud drifts toward a smiling sun, the sun winks and sends it a heart, and the cloud turns happy as a rainbow appears and flowers bounce on the hills. A cheerful, cartoon-style live wallpaper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f2cc82;--cream:#f6ead4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f1c2e;overflow:hidden}
+body{font-family:Nunito,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.q{position:fixed;left:6vw;top:50%;transform:translateY(-58%);width:min(44vw,640px);z-index:2}
+.q p{margin:0}
+.a{font-weight:600;font-size:clamp(17px,2.1vw,30px);line-height:1.35;color:var(--cream);opacity:.92}
+.b{margin-top:clamp(14px,2.4vh,26px)!important;font-weight:900;font-size:clamp(24px,3.3vw,50px);line-height:1.12;color:var(--gold);text-shadow:0 0 30px rgba(242,204,130,.25)}
+.q span{display:inline-block;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .8s,transform .8s cubic-bezier(.3,1.6,.5,1)}
+.q span.in{opacity:1;transform:none}
+.smile{display:block;width:clamp(120px,14vw,210px);margin-top:clamp(12px,2vh,22px);overflow:visible}
+.smile path{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.6s ease-out}
+.smile circle{fill:var(--gold);opacity:0;transition:opacity .5s}
+.done .smile path{stroke-dashoffset:0}.done .smile circle{opacity:1}
+@media (max-aspect-ratio:11/10){.q{top:6vh;left:0;right:0;margin:auto;transform:none;width:88vw;text-align:center}.smile{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.q span{transition:none;opacity:1;transform:none}.smile path{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="q" id="q">
+  <p class="a">When someone criticizes you for no reason, it comes from insecurity or a lack of self-acceptance.</p>
+  <p class="b">Stay calm, smile, and never lower yourself to the level of small-minded people, no matter how big they think they are.</p>
+  <svg class="smile" viewBox="0 0 200 70" aria-hidden="true"><path d="M20 18 Q100 90 180 18"/><circle cx="14" cy="14" r="7"/><circle cx="186" cy="14" r="7"/></svg>
+</div>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// word-by-word reveal
+const q = document.getElementById('q');
+let n = 0;
+for (const p of q.querySelectorAll('p')) {
+  p.innerHTML = p.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
+}
+const spans = [...q.querySelectorAll('span')];
+spans.forEach((s, i) => setTimeout(() => s.classList.add('in'), reduce ? 0 : 300 + i * 90));
+setTimeout(() => q.classList.add('done'), reduce ? 0 : 300 + spans.length * 90 + 200);
+
+const cv = document.getElementById('c'), c = cv.getContext('2d');
+let W, H, dpr, dots = [], flowers = [];
+const R = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dots = Array.from({length: Math.round(W * H / 9000)}, (_, i) => ({x: R(i) * W, y: R(i + 99) * H * .6, r: .4 + R(i + 7) * 1.2, p: R(i + 3) * 6.3}));
+  const cols = ['#f2cc82', '#f7a8a0', '#fff3e0', '#f9b97c', '#e8a6c8'];
+  flowers = Array.from({length: Math.round(W / 34)}, (_, i) => ({x: R(i + 500) * W, h: 14 + R(i + 600) * 26, col: cols[i % 5], p: R(i + 700) * 6.3, s: .7 + R(i + 800) * .6}));
+}
+addEventListener('resize', resize); resize();
+
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (u, a, b) => ease((u - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k;
+const mixc = (a, b, k) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k))).join(',')})`;
+
+function heart(x, y, s, col, a) {
+  c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s); c.fillStyle = col;
+  c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-14, -4, -6, -14, 0, -6); c.bezierCurveTo(6, -14, 14, -4, 0, 6); c.fill(); c.restore();
+}
+function hill(y0, amp, ph, col) {
+  c.fillStyle = col; c.beginPath(); c.moveTo(0, H);
+  for (let x = 0; x <= W + 20; x += 20) c.lineTo(x, y0 + Math.sin(x / W * 3.2 + ph) * amp + Math.sin(x / W * 7 + ph * 2) * amp * .3);
+  c.lineTo(W, H); c.fill();
+}
+const hillY = (x, y0, amp, ph) => y0 + Math.sin(x / W * 3.2 + ph) * amp + Math.sin(x / W * 7 + ph * 2) * amp * .3;
+
+const LOOP = 16;
+function frame(ms) {
+  const t = ms / 1000, u = reduce ? 11.5 : t % LOOP;
+  const wide = W / H > 1.1;
+  const hz = H * .74;
+  // sky
+  const g = c.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, '#0c1726'); g.addColorStop(.5, '#14243d'); g.addColorStop(.85, '#3b3c5a'); g.addColorStop(1, '#a8746a');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // stars
+  for (const d of dots) { c.globalAlpha = .35 + .5 * Math.sin(t * 1.3 + d.p) ** 2; c.fillStyle = '#f6ead4'; c.beginPath(); c.arc(d.x, d.y, d.r, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+
+  const sR = Math.min(W, H) * (wide ? .11 : .13);
+  const sx = wide ? W * .74 : W * .5, sy = wide ? H * .5 : H * .6 + Math.sin(t * .8) * 0;
+  const bob = reduce ? 0 : Math.sin(t * 1.1) * sR * .04;
+  const s = sR / 60;
+
+  // sun glow
+  const pulse = seg(u, 7, 7.6) * (1 - seg(u, 8.4, 9.4));
+  const gl = c.createRadialGradient(sx, sy + bob, sR * .5, sx, sy + bob, sR * (4 + pulse * 1.5));
+  gl.addColorStop(0, `rgba(246,207,122,${.45 + pulse * .25})`); gl.addColorStop(1, 'rgba(246,207,122,0)');
+  c.fillStyle = gl; c.fillRect(0, 0, W, H);
+
+  // rainbow over the sun
+  const rb = seg(u, 9.6, 11) * (1 - seg(u, 14, 15.5));
+  if (rb > 0) {
+    const cols = ['#f7a8a0', '#f9c38a', '#f6e39a', '#a8e0b0', '#9cc8f0', '#c3a8ec'];
+    const RR = sR * 3.6, bw = sR * .16;
+    c.lineWidth = bw;
+    cols.forEach((col, i) => { c.strokeStyle = col; c.globalAlpha = rb * .75; c.beginPath(); c.arc(sx, hz, RR - i * bw, Math.PI, Math.PI + Math.PI * rb, false); c.stroke(); });
+    c.globalAlpha = 1;
+  }
+
+  // sun rays
+  c.save(); c.translate(sx, sy + bob); c.rotate(reduce ? 0 : t * .15);
+  c.fillStyle = 'rgba(246,207,122,.55)';
+  for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(-sR * .12, -sR * 1.18); c.lineTo(0, -sR * (1.5 + .08 * Math.sin(t * 3 + i))); c.lineTo(sR * .12, -sR * 1.18); c.fill(); }
+  c.restore();
+  // sun body
+  c.save(); c.translate(sx, sy + bob);
+  const sg = c.createRadialGradient(-sR * .3, -sR * .3, 0, 0, 0, sR);
+  sg.addColorStop(0, '#fde7a8'); sg.addColorStop(1, '#f2bd5e');
+  c.fillStyle = sg; c.beginPath(); c.arc(0, 0, sR, 0, 7); c.fill();
+  // sun face
+  c.strokeStyle = '#6b4520'; c.lineCap = 'round'; c.lineWidth = sR * .07;
+  const blink = (t % 4.3) < .14;
+  const wink = u > 7 && u < 7.7;
+  const eye = (ex, closed) => { c.beginPath(); if (closed) { c.moveTo(ex - sR * .13, -sR * .15); c.lineTo(ex + sR * .13, -sR * .15); } else c.arc(ex, -sR * .1, sR * .13, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); };
+  eye(-sR * .34, blink); eye(sR * .34, blink || wink);
+  c.beginPath(); c.arc(0, sR * .12, sR * (.36 + pulse * .06), Math.PI * .15, Math.PI * .85); c.stroke();
+  c.fillStyle = 'rgba(240,120,110,.45)';
+  c.beginPath(); c.arc(-sR * .58, sR * .16, sR * .14, 0, 7); c.arc(sR * .58, sR * .16, sR * .14, 0, 7); c.fill();
+  c.restore();
+
+  // cloud: grumpy -> happy
+  const enter = seg(u, 0, 4), leave = seg(u, 12.5, 16);
+  const k = seg(u, 8.4, 9.8);
+  const rain = seg(u, 4, 4.6) * (1 - seg(u, 8, 8.8));
+  const tx = sx - sR * 1.7, ty = sy - sR * 1.35;
+  const shake = reduce ? 0 : Math.sin(t * 28) * 2 * s * rain * (1 - k);
+  const x = mix(W + 220 * s, tx, enter) - leave * W * .35 + shake;
+  const y = ty - leave * H * .18 + (reduce ? 0 : Math.sin(t * 1.6) * 4 * s);
+  const ca = 1 - leave;
+
+  if (rain > 0) {
+    c.strokeStyle = 'rgba(160,190,230,.8)'; c.lineWidth = 2 * s;
+    for (let i = 0; i < 16; i++) {
+      const dx = (R(i + 40) - .5) * 90 * s, dy = ((t * 260 + R(i + 60) * 200) % (150 * s));
+      c.globalAlpha = rain * ca * (1 - dy / (150 * s));
+      c.beginPath(); c.moveTo(x + dx, y + 28 * s + dy); c.lineTo(x + dx - 2 * s, y + 38 * s + dy); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
+  c.save(); c.globalAlpha = ca; c.translate(x, y); c.scale(s, s);
+  c.fillStyle = mixc([128, 136, 152], [252, 248, 240], k);
+  c.beginPath();
+  for (const [cx2, cy2, r] of [[-38, 8, 26], [-12, -10, 34], [24, -4, 30], [48, 10, 22], [-58, 18, 17]]) { c.moveTo(cx2 + r, cy2); c.arc(cx2, cy2, r, 0, 7); }
+  c.fill(); c.fillRect(-60, 10, 112, 25);
+  c.beginPath(); c.arc(-60, 18, 17, 0, 7); c.arc(52, 18, 17, 0, 7); c.fill();
+  // face
+  c.strokeStyle = '#2c3446'; c.fillStyle = '#2c3446'; c.lineWidth = 3.2; c.lineCap = 'round';
+  if (k < .5) {
+    c.globalAlpha = ca * (1 - k * 2);
+    c.beginPath(); c.arc(-14, 6, 3.4, 0, 7); c.arc(14, 6, 3.4, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(-22, -6); c.lineTo(-8, -1); c.moveTo(22, -6); c.lineTo(8, -1); c.stroke();
+    c.beginPath(); c.arc(0, 26, 9, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+    // grumbles
+    if (rain > .3) { c.lineWidth = 2.2; c.globalAlpha = ca * rain * (1 - k * 2); c.beginPath(); c.moveTo(58, -26); c.lineTo(64, -34); c.lineTo(68, -26); c.lineTo(74, -34); c.stroke(); }
+  } else {
+    c.globalAlpha = ca * (k * 2 - 1);
+    c.beginPath(); c.arc(-14, 6, 5, Math.PI * 1.15, Math.PI * 1.85); c.arc(14, 6, 5, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+    c.beginPath(); c.arc(0, 10, 10, Math.PI * .15, Math.PI * .85); c.stroke();
+    c.fillStyle = 'rgba(240,130,130,.55)'; c.beginPath(); c.arc(-26, 14, 6, 0, 7); c.arc(26, 14, 6, 0, 7); c.fill();
+  }
+  c.restore();
+
+  // the sun's heart flies to the cloud
+  const hp = (u - 7.3) / 1.1;
+  if (hp > 0 && hp < 1) {
+    const e = ease(hp);
+    heart(mix(sx - sR * .7, x + 20 * s, e), mix(sy, y + 8 * s, e) - Math.sin(e * Math.PI) * sR * .7, s * (1.2 + Math.sin(hp * Math.PI) * .6), '#f58a8a', 1 - seg(hp, .85, 1));
+  }
+  // little hearts float up from the happy cloud
+  const hb = (u - 9.6);
+  if (hb > 0 && hb < 4) for (let i = 0; i < 7; i++) {
+    const lt = hb - i * .25; if (lt < 0) continue;
+    const a = clamp(1 - lt / 2.6);
+    heart(x + (R(i + 900) - .5) * 120 * s + Math.sin(lt * 3 + i) * 8 * s, y - 30 * s - lt * 45 * s, s * (.6 + R(i + 910) * .5), ['#f7a8a0', '#f2cc82', '#e8a6c8'][i % 3], a * ca);
+  }
+
+  // birds
+  c.strokeStyle = 'rgba(246,234,212,.7)'; c.lineWidth = 1.6;
+  for (let i = 0; i < 3; i++) {
+    const bx = ((t * (28 + i * 6) + i * 260) % (W + 200)) - 100, by = H * (.16 + i * .05) + Math.sin(t + i) * 8;
+    const f = Math.sin(t * 7 + i) * 4;
+    c.beginPath(); c.moveTo(bx - 8, by - f); c.quadraticCurveTo(bx - 4, by - 4, bx, by); c.quadraticCurveTo(bx + 4, by - 4, bx + 8, by - f); c.stroke();
+  }
+
+  // hills
+  hill(hz, H * .025, 0, '#1b2f4c');
+  const bounce = seg(u, 10, 10.6) * (1 - seg(u, 11.2, 12));
+  hill(H * .82, H * .03, 2, '#132440');
+  for (const f of flowers) {
+    const fy = hillY(f.x, H * .82, H * .03, 2) + 4;
+    const sw = reduce ? 0 : Math.sin(t * 1.4 + f.p) * 3;
+    const hgt = f.h * (1 + bounce * .35);
+    const top = fy - hgt;
+    c.strokeStyle = '#3f6a5a'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(f.x, fy); c.quadraticCurveTo(f.x, fy - hgt / 2, f.x + sw, top); c.stroke();
+    c.fillStyle = f.col; const pr = 3.2 * f.s * (1 + bounce * .3);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 + t * .3; c.beginPath(); c.arc(f.x + sw + Math.cos(a) * pr, top + Math.sin(a) * pr, pr * .8, 0, 7); c.fill(); }
+    c.fillStyle = '#7a4f2a'; c.beginPath(); c.arc(f.x + sw, top, pr * .55, 0, 7); c.fill();
+  }
+  hill(H * .92, H * .02, 4, '#0b172a');
+
+  // fireflies
+  for (let i = 0; i < 26; i++) {
+    const fx = R(i + 300) * W + Math.sin(t * .5 + i) * 20, fy = H - ((t * (8 + R(i + 320) * 10) + R(i + 340) * H * .4) % (H * .4));
+    c.globalAlpha = (.3 + .7 * Math.sin(t * 2 + i) ** 2) * .8; c.fillStyle = '#f2cc82';
+    c.beginPath(); c.arc(fx, fy, 1.6, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
