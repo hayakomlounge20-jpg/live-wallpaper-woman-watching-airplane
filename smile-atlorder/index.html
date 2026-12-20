@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay calm and smile, ATLORDER style</title>
+<meta name="claude:search" content="An animated navy-and-gold wallpaper with a quote about staying calm when criticized. A gold line-art diagram shows a grumpy critic cloud drifting toward a smiling center node, which sends it a heart until the cloud turns gold and smiles, while a globe turns, a plane circles and numbered steps light up. Brand-card style live wallpaper with spaced gold capitals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1c2e;--gold:#d2b47a;--cream:#efe6d4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--navy)}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 1px 1px,rgba(210,180,122,.09) 1px,transparent 1.5px) 0 0/26px 26px,radial-gradient(ellipse at 75% 45%,#16283f 0,#0f1c2e 60%,#0b1524 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+main{position:fixed;inset:0;z-index:1;display:grid;grid-template:"l s" 1fr "st st" auto/minmax(0,1.08fr) minmax(0,.92fr);padding:6vh 6vw 6vh;gap:2vh 3vw}
+.left{grid-area:l;align-self:center}
+.tag{font-size:13px;font-weight:700;letter-spacing:.32em;color:var(--gold);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.tag b{display:inline-block;width:38px;height:1px;background:var(--gold)}
+.brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin:clamp(14px,3.4vh,34px) 0 clamp(10px,2.4vh,26px)}
+.brand svg{width:clamp(56px,6vw,96px);height:auto;flex:none}
+.brand i{width:1px;align-self:stretch;background:rgba(210,180,122,.5)}
+.brand span{font-weight:800;font-size:clamp(26px,3.6vw,56px);letter-spacing:.16em;color:var(--gold)}
+.label{font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin:0 0 10px}
+.q1{margin:0;font-weight:500;font-size:clamp(15px,1.45vw,21px);line-height:1.45;color:var(--cream);max-width:36em}
+.q2{margin:clamp(10px,1.8vh,18px) 0 0;font-weight:800;font-size:clamp(20px,2.45vw,38px);line-height:1.14;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.rule{height:3px;background:var(--gold);margin:clamp(14px,2.6vh,26px) 0;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.on .rule{transform:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px clamp(14px,2vw,30px)}
+.stats div{display:flex;align-items:baseline;gap:10px}
+.stats strong{font-weight:800;font-size:clamp(26px,2.8vw,44px);color:var(--gold);font-variant-numeric:tabular-nums}
+.stats small{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--cream);opacity:.85}
+.w{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+.w.in{opacity:1;transform:none}
+#stage{grid-area:s;align-self:center;justify-self:center;width:min(100%,68vh);aspect-ratio:1;position:relative}
+.node{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold);background:var(--navy);display:grid;place-items:center;transition:background .5s,box-shadow .5s,transform .5s}
+.node svg{width:46%;height:46%;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.node em{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--cream);white-space:nowrap}
+.node.up em{top:auto;bottom:calc(100% + 8px)}
+.node em{letter-spacing:.14em}
+.node.lit{background:var(--gold);box-shadow:0 0 28px rgba(210,180,122,.55);transform:translate(-50%,-50%) scale(1.08)}
+.node.lit svg{stroke:var(--navy)}
+#lady{position:absolute;left:50%;transform:translateX(-50%);overflow:visible;z-index:1}
+#mode{position:absolute;left:0;right:0;text-align:center;margin:0;font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--gold)}
+.sway{transform-origin:100px 494px;animation:sway 6s ease-in-out infinite}
+.head{transform-origin:100px 100px;animation:bob 3s ease-in-out infinite}
+.peace{transform-origin:174px 214px;animation:peace 1.6s ease-in-out infinite}
+.steam path{animation:steam 2.4s linear infinite}.steam path+path{animation-delay:1.2s}
+.glint{animation:glint 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes peace{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}30%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}
+@keyframes glint{0%,70%,100%{opacity:0}80%{opacity:1}}
+.steps{grid-area:st;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:4px}
+.steps::before,.steps .bar{content:"";position:absolute;left:0;top:22px;height:1px;background:rgba(210,180,122,.35);right:0}
+.steps .bar{background:var(--gold);height:2px;top:21.5px;right:auto;width:0}
+.step{position:relative;display:grid;gap:10px;justify-items:start}
+.step b{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(210,180,122,.6);background:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--cream);transition:background .4s,color .4s,border-color .4s,transform .4s}
+.step span{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--cream);opacity:.85}
+.step.done b{border-color:var(--gold)}
+.step.now b{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:scale(1.12)}
+.step.now span{color:var(--gold);opacity:1}
+@media (max-aspect-ratio:11/10){
+  main{grid-template:"l" auto "s" minmax(0,1fr) "st" auto/minmax(0,1fr);padding:12vh 6vw 10vh;gap:2.2vh}
+  .left{align-self:start}
+  .brand{margin:2vh 0 1.6vh}.brand svg{width:52px}.brand span{font-size:30px}
+  .q1{font-size:15px}.q2{font-size:21px}
+  .rule{margin:1.6vh 0}.stats strong{font-size:26px}
+  #stage{width:min(100%,100%);height:100%;aspect-ratio:auto;max-width:100%}
+  .step span{letter-spacing:.08em;font-size:13px}
+}
+@media (max-aspect-ratio:11/10){.label,.node em,.stats div:nth-child(4),.tag .w:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.sway,.head,.peace,.steam path,.glint{animation:none}.w{transition:none;opacity:1;transform:none}.rule{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main id="m">
+  <section class="left">
+    <div class="tag"><span class="w">KUWAIT</span><b></b><span class="w">“STAY CALM.”</span><span class="w">“SMILE.”</span><span class="w">“RISE ABOVE.”</span></div>
+    <div class="brand">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#d2b47a" stroke-width="3.2" aria-hidden="true">
+        <circle cx="52" cy="54" r="38"/><ellipse cx="52" cy="54" rx="16" ry="38"/><path d="M14 54h76M20 36h64M20 72h64"/>
+        <path d="M4 76 Q40 96 92 54 Q108 40 112 24" stroke-width="4.5" stroke-linecap="round"/>
+        <path fill="#d2b47a" stroke="none" d="M101 12 l17 -8 l-4 6 l-8 6 l-3 10 l-3 1 l0 -8 l-6 3 l-2 4 l-2 0 l1 -6 l-5 -2 l1 -2 l6 1 z"/>
+      </svg>
+      <i></i><span>ATLORDER</span>
+    </div>
+    <p class="label">REMEMBER THIS</p>
+    <p class="q1" data-words>When someone criticizes you for no reason, it comes from insecurity or a lack of self-acceptance.</p>
+    <p class="q2" data-words>Stay calm, smile, and never lower yourself to the level of small-minded people, no matter how big they think they are.</p>
+    <div class="rule"></div>
+    <div class="stats">
+      <div><strong id="drama">99</strong><small>DRAMA</small></div>
+      <div><strong>1</strong><small>SMILE</small></div>
+      <div><strong id="peace">0%</strong><small>PEACE</small></div>
+      <div><strong>∞</strong><small>CLASS</small></div>
+    </div>
+  </section>
+
+  <section id="stage" aria-label="Diagram: a critic cloud turns happy around you">
+    <svg id="lady" viewBox="0 0 220 520" aria-label="A chill woman in sunglasses with coffee, making a peace sign">
+      <defs>
+        <linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#c4936f"/><stop offset="1" stop-color="#e0b48e"/></linearGradient>
+        <linearGradient id="tee" x1="0" x2="1"><stop offset="0" stop-color="#dfe2e7"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e6df"/></linearGradient>
+        <linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#120d09"/><stop offset=".6" stop-color="#2a1d13"/><stop offset="1" stop-color="#4a3320"/></linearGradient>
+      </defs>
+      <g class="sway">
+        <path d="M70 62 Q66 18 100 20 Q134 18 130 62 L140 196 Q122 206 112 190 L112 112 L88 112 L88 190 Q78 206 60 196 Z" fill="url(#hr)"/>
+        <path d="M56 260 L144 260 Q151 302 144 342 L136 474 L114 474 L104 322 L100 302 L96 322 L86 474 L64 474 L56 342 Q49 302 56 260 Z" fill="#1b1e26"/>
+        <path d="M100 280 V310" stroke="#0b0c10" stroke-width="1.5"/>
+        <path d="M62 470 L88 470 Q93 486 88 494 L56 494 Q49 486 62 470 Z M112 470 L138 470 Q151 486 144 494 L112 494 Q107 486 112 470 Z" fill="#fff"/>
+        <path d="M54 492 H90 M110 492 H146" stroke="#cfd3d8" stroke-width="3"/>
+        <path d="M68 476 L82 476 M118 476 L132 476" stroke="#e3e5e8" stroke-width="2"/>
+        <!-- arm with coffee -->
+        <path d="M46 172 L36 222 L72 238" fill="none" stroke="url(#sk)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M68 140 L92 140 L88 206 L72 206 Z" fill="#f4efe6"/>
+        <rect x="66" y="134" width="28" height="8" rx="3" fill="#d2b47a"/>
+        <path d="M71 162 L89 162 L88 182 L72 182 Z" fill="#d2b47a"/>
+        <circle cx="76" cy="236" r="9" fill="url(#sk)"/>
+        <path d="M66 196 Q80 206 92 196" stroke="url(#sk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g class="steam" fill="none" stroke="#efe6d4" stroke-width="2.4" stroke-linecap="round" opacity=".7">
+          <path d="M74 126 q-5 -8 0 -16 q5 -8 0 -16"/><path d="M86 126 q-5 -8 0 -16 q5 -8 0 -16"/>
+        </g>
+        <!-- white tee -->
+        <path d="M68 118 Q100 112 132 118 L158 128 Q168 134 168 150 L162 178 L146 174 L142 160 L141 262 Q100 270 59 262 L58 160 L54 174 L38 178 L32 150 Q32 134 42 128 Z" fill="url(#tee)"/>
+        <path d="M86 117 Q100 130 114 117" stroke="#b8bdc5" stroke-width="2" fill="none"/>
+        <path d="M60 170 Q62 220 61 258 M140 170 Q138 220 139 258" stroke="#c9cdd3" stroke-width="1.2" fill="none"/>
+        <!-- peace sign arm -->
+        <g class="peace">
+          <path d="M155 172 L174 214 L186 150" fill="none" stroke="url(#sk)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M182 138 L175 106 M192 138 L200 107" stroke="url(#sk)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="187" cy="142" r="11" fill="url(#sk)"/>
+          <path d="M181 146 q6 4 12 0" stroke="#a8795a" stroke-width="1.6" fill="none"/>
+        </g>
+        <!-- neck + face -->
+        <path d="M91 96 H109 V118 Q100 124 91 118 Z" fill="#c99872"/>
+        <g class="head">
+          <ellipse cx="100" cy="72" rx="26" ry="31" fill="url(#sk)"/>
+          <path d="M72 66 Q72 32 100 32 Q128 32 128 66 Q122 46 104 42 Q96 52 76 58 Z" fill="url(#hr)"/>
+          <path d="M75 62 Q70 140 64 198 Q74 204 83 194 Q82 130 84 88 Z M125 62 Q130 140 136 198 Q126 204 117 194 Q118 130 116 88 Z" fill="url(#hr)"/>
+          <rect x="78" y="62" width="19" height="14" rx="6" fill="#0d1726" stroke="#d2b47a" stroke-width="2"/>
+          <rect x="103" y="62" width="19" height="14" rx="6" fill="#0d1726" stroke="#d2b47a" stroke-width="2"/>
+          <path d="M97 67 H103" stroke="#d2b47a" stroke-width="2"/>
+          <path class="glint" d="M82 66 L87 66 M107 66 L112 66" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M88 86 Q100 99 112 86 Z" fill="#fff" stroke="#7a3d2e" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="80" cy="84" r="4.5" fill="#e88f84" opacity=".45"/><circle cx="120" cy="84" r="4.5" fill="#e88f84" opacity=".45"/>
+        </g>
+      </g>
+    </svg>
+    <p id="mode">CHILL MODE: ON</p>
+  </section>
+
+  <section class="steps" id="steps"><i class="bar" id="bar"></i></section>
+</main>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+// nodes around the core
+const ICONS = {
+  CALM: '<path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0"/>',
+  SMILE: '<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2.5 6 2.5 8 0M9 9.5h.01M15 9.5h.01"/>',
+  CONFIDENT: '<path d="M4 18l1.5-10 4.5 4 2-6 2 6 4.5-4L20 18z"/>',
+  PEACE: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  'RISE ABOVE': '<path d="M3 20l6-9 4 5 3-4 5 8zM15 9V3l4 1.5-4 1.5"/>',
+  ACCEPTANCE: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+};
+const names = Object.keys(ICONS);
+const stage = $('stage');
+const ANG = names.map((_, i) => (-160 + i * 28) * Math.PI / 180);
+const HC = .1, RING = .37; // ring center sits this far above stage center (fraction of S)
+const nodes = names.map((n, i) => {
+  const d = document.createElement('div');
+  d.className = 'node';
+  d.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[n] + '</svg><em>' + n + '</em>';
+  stage.appendChild(d);
+  return d;
+});
+const wideL = () => innerWidth / innerHeight > 1.1;
+function placeNodes() {
+  const r = stage.getBoundingClientRect(), S = Math.min(r.width, r.height);
+  nodes.forEach((d, i) => {
+    d.style.width = S * (wideL() ? .13 : .13) + 'px';
+    d.classList.toggle('up', wideL() && i > 0 && i < 5);
+    d.style.left = r.width / 2 + Math.cos(ANG[i]) * S * RING + 'px';
+    d.style.top = r.height / 2 - HC * S + Math.sin(ANG[i]) * S * RING + 'px';
+  });
+  const L = $('lady'); L.style.height = S * .7 + 'px'; L.style.top = r.height / 2 - S * .36 + 'px';
+  $('mode').style.top = r.height / 2 + S * .36 + 'px';
+}
+
+// steps
+const STEPS = ['PAUSE', 'BREATHE', 'SMILE', 'LET GO', 'RISE ABOVE'];
+const stepsEl = $('steps');
+stepsEl.insertAdjacentHTML('beforeend', STEPS.map((s, i) => `<div class="step"><b>0${i + 1}</b><span>${s}</span></div>`).join(''));
+const stepEls = [...stepsEl.querySelectorAll('.step')];
+
+// word reveal + counters
+document.querySelectorAll('[data-words]').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' '); });
+const words = [...document.querySelectorAll('.w')];
+words.forEach((w, i) => setTimeout(() => w.classList.add('in'), reduce ? 0 : 200 + i * 70));
+const revealEnd = reduce ? 0 : 200 + words.length * 70;
+setTimeout(() => $('m').classList.add('on'), revealEnd);
+
+const cv = $('c'), c = cv.getContext('2d');
+let W, H, dpr;
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  placeNodes();
+}
+addEventListener('resize', resize); resize();
+document.fonts?.ready.then(resize);
+
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (u, a, b) => ease((u - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k;
+const GOLD = '210,180,122';
+const plane = new Path2D('M-58 -2 Q-60 -6 -52 -6 L48 -6 Q60 -5 65 0 Q60 4 48 4 L-50 4 Q-58 4 -58 -2 Z M-50 -6 L-63 -25 L-55 -25 L-36 -6 Z M8 2 L-14 24 L-5 24 L22 2 Z M4 -4 L-8 -15 L-2 -15 L14 -4 Z');
+
+function heart(x, y, s, a) {
+  c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s); c.fillStyle = '#e7c27f';
+  c.shadowColor = 'rgba(231,194,127,.8)'; c.shadowBlur = 12;
+  c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-14, -4, -6, -14, 0, -6); c.bezierCurveTo(6, -14, 14, -4, 0, 6); c.fill(); c.restore();
+}
+function star(x, y, r, a) {
+  c.globalAlpha = a; c.fillStyle = '#f3dca6'; c.beginPath();
+  c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill(); c.globalAlpha = 1;
+}
+
+const LOOP = 16, t0 = performance.now();
+function frame(ms) {
+  const t = ms / 1000, u = reduce ? 11 : t % LOOP;
+  // counters (load only)
+  const since = (ms - t0 - revealEnd) / 2200;
+  $('drama').textContent = Math.round(99 * (1 - ease(since)));
+  $('peace').textContent = Math.round(100 * ease(since)) + '%';
+
+  // steps follow the loop
+  const si = Math.min(4, Math.floor(u / (LOOP / 5)));
+  stepEls.forEach((e, i) => { e.classList.toggle('now', i === si); e.classList.toggle('done', i < si); });
+  const sb = stepsEl.getBoundingClientRect(), first = stepEls[0].getBoundingClientRect();
+  $('bar').style.width = Math.max(0, stepEls[si].getBoundingClientRect().left - first.left + 19 + ((u % (LOOP / 5)) / (LOOP / 5)) * (sb.width / 5) * (si < 4 ? 1 : 0)) + 'px';
+
+  c.clearRect(0, 0, W, H);
+  const r = stage.getBoundingClientRect();
+  const S = Math.min(r.width, r.height), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+
+  // globe
+  const G = S * .56;
+  c.lineWidth = 1; c.strokeStyle = `rgba(${GOLD},.10)`;
+  c.beginPath(); c.arc(cx, cy, G, 0, 7); c.stroke();
+  for (let i = 0; i < 6; i++) { const a = (reduce ? 0 : t * .18) + i * Math.PI / 6; c.beginPath(); c.ellipse(cx, cy, G * Math.abs(Math.cos(a)) + .1, G, 0, 0, 7); c.stroke(); }
+  for (let j = -2; j <= 2; j++) { const y = j * G * .34, rx = Math.sqrt(G * G - y * y); c.beginPath(); c.ellipse(cx, cy + y, rx, rx * .16, 0, 0, 7); c.stroke(); }
+  // dotted orbit with the plane
+  c.save(); c.translate(cx, cy); c.rotate(-.32);
+  c.setLineDash([1.5, 7]); c.strokeStyle = `rgba(${GOLD},.35)`; c.beginPath(); c.ellipse(0, 0, G * 1.08, G * .42, 0, 0, 7); c.stroke(); c.setLineDash([]);
+  const pa = (reduce ? 0 : t * .4) % (Math.PI * 2);
+  const px = Math.cos(pa) * G * 1.08, py = Math.sin(pa) * G * .42;
+  const dx = -Math.sin(pa) * G * 1.08, dy = Math.cos(pa) * G * .42;
+  c.translate(px, py); c.rotate(Math.atan2(dy, dx)); const ps = S / 1300; c.scale(ps, ps);
+  c.globalAlpha = Math.sin(pa) > 0 ? 1 : .45; c.fillStyle = '#d2b47a'; c.fill(plane); c.globalAlpha = 1;
+  c.restore();
+
+  const hx = cx, hy = cy - HC * S;
+  // halo behind her
+  const pulse0 = seg(u, 6.3, 6.9) * (1 - seg(u, 7.6, 8.6));
+  const hg = c.createRadialGradient(hx, hy, S * .05, hx, hy, S * .26);
+  hg.addColorStop(0, `rgba(${GOLD},${.16 + .3 * pulse0})`); hg.addColorStop(1, `rgba(${GOLD},0)`);
+  c.fillStyle = hg; c.beginPath(); c.arc(hx, hy, S * .26, 0, 7); c.fill();
+  c.strokeStyle = `rgba(${GOLD},.55)`; c.lineWidth = 1.6; c.beginPath(); c.arc(hx, hy, S * .2, 0, 7); c.stroke();
+  c.setLineDash([1.5, 6]); c.strokeStyle = `rgba(${GOLD},.4)`; c.beginPath(); c.arc(hx, hy, S * .225, 0, 7); c.stroke(); c.setLineDash([]);
+  // marching connectors halo -> nodes
+  const lit = i => u > 9.4 + i * .45 && u < 14.6;
+  c.lineWidth = 1.4; c.lineDashOffset = reduce ? 0 : -t * 14;
+  ANG.forEach((a, i) => {
+    c.setLineDash([5, 7]); c.strokeStyle = `rgba(${GOLD},${lit(i) ? .9 : .38})`;
+    c.beginPath(); c.moveTo(hx + Math.cos(a) * S * .235, hy + Math.sin(a) * S * .235); c.lineTo(hx + Math.cos(a) * S * (RING - .075), hy + Math.sin(a) * S * (RING - .075)); c.stroke();
+    nodes[i].classList.toggle('lit', lit(i));
+  });
+  c.setLineDash([]);
+
+  // the critic cloud
+  const enter = seg(u, 0, 3.2), leave = seg(u, 12.6, 15.8), k = seg(u, 8, 9.2);
+  const rain = seg(u, 3.2, 3.8) * (1 - seg(u, 7.4, 8.2));
+  const ca = -.87 - .5 * (1 - enter) + leave * 1.1, cd = S * mix(.95, .25, enter) + leave * S * .3;
+  const s = S / 470, shake = reduce ? 0 : Math.sin(t * 30) * 1.6 * s * rain * (1 - k);
+  const x = hx + Math.cos(ca) * cd + shake, y = hy + Math.sin(ca) * cd + (reduce ? 0 : Math.sin(t * 1.7) * 3 * s);
+  const alpha = clamp(enter * 1.4) * (1 - leave);
+
+  if (rain > 0) {
+    c.strokeStyle = 'rgba(150,165,190,.8)'; c.lineWidth = 1.6 * s;
+    for (let i = 0; i < 12; i++) {
+      const rx = x + ((i * 37) % 90 - 45) * s, ry = ((t * 120 + i * 29) % 60) * s;
+      c.globalAlpha = rain * alpha * (1 - ry / (60 * s));
+      c.beginPath(); c.moveTo(rx, y + 26 * s + ry); c.lineTo(rx - 2 * s, y + 34 * s + ry); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
+  c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(s, s);
+  const blobs = [[-30, 6, 20], [-8, -8, 26], [20, -2, 22], [38, 8, 16], [-46, 12, 13]];
+  const lineCol = k < .5 ? `rgb(${Math.round(mix(125, 210, k * 2))},${Math.round(mix(137, 180, k * 2))},${Math.round(mix(153, 122, k * 2))})` : '#d2b47a';
+  c.fillStyle = lineCol;
+  c.beginPath(); for (const [bx, by, br] of blobs) { c.moveTo(bx + br + 2.4, by); c.arc(bx, by, br + 2.4, 0, 7); } c.rect(-48, 8, 90, 23.4); c.fill();
+  c.fillStyle = k > .5 ? `rgba(40,52,74,1)` : '#0f1c2e';
+  c.beginPath(); for (const [bx, by, br] of blobs) { c.moveTo(bx + br, by); c.arc(bx, by, br, 0, 7); } c.rect(-46, 8, 86, 21); c.fill();
+  c.fillStyle = `rgba(${GOLD},${.16 * k})`; c.fill();
+  // face
+  c.strokeStyle = lineCol; c.fillStyle = lineCol; c.lineWidth = 2.6; c.lineCap = 'round';
+  if (k < .5) {
+    c.globalAlpha = alpha * (1 - k * 2);
+    c.beginPath(); c.arc(-10, 6, 2.6, 0, 7); c.arc(12, 6, 2.6, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(-17, -3); c.lineTo(-5, 1); c.moveTo(19, -3); c.lineTo(7, 1); c.stroke();
+    c.beginPath(); c.arc(1, 22, 7, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+    if (rain > .3) { c.lineWidth = 2; c.beginPath(); c.moveTo(46, -22); c.lineTo(51, -29); c.lineTo(55, -22); c.lineTo(60, -29); c.stroke(); }
+  } else {
+    c.globalAlpha = alpha * (k * 2 - 1);
+    c.beginPath(); c.arc(-10, 7, 4, Math.PI * 1.15, Math.PI * 1.85); c.moveTo(16, 7); c.arc(12, 7, 4, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+    c.beginPath(); c.arc(1, 9, 8, Math.PI * .15, Math.PI * .85); c.stroke();
+    c.fillStyle = 'rgba(232,150,140,.6)'; c.beginPath(); c.arc(-21, 13, 4.5, 0, 7); c.arc(23, 13, 4.5, 0, 7); c.fill();
+  }
+  c.restore();
+  const critic = rain > .2 && k < .5;
+  if (critic !== frame.cr) { frame.cr = critic; const m = $('mode'); m.textContent = critic ? 'CRITIC NEARBY…' : 'CHILL MODE: ON'; m.style.color = critic ? '#8a95a8' : ''; }
+  // heart from core to cloud
+  const hp = (u - 6.6) / 1.2;
+  const lb = $('lady').getBoundingClientRect(), fx = lb.left + lb.width * 190 / 220, fy = lb.top + lb.height * 100 / 520;
+  if (hp > 0 && hp < 1) { const e = ease(hp); heart(mix(fx, x, e) + Math.sin(e * Math.PI) * S * .05, mix(fy, y, e) - Math.sin(e * Math.PI) * S * .05, s * (1.3 + Math.sin(hp * Math.PI) * .7), 1 - seg(hp, .85, 1)); }
+  // sparkles once happy
+  const sp = u - 9;
+  if (sp > 0 && sp < 4) for (let i = 0; i < 8; i++) {
+    const lt = sp - i * .22; if (lt < 0) continue;
+    const a = i / 8 * 6.283, d = (30 + lt * 26) * s;
+    star(x + Math.cos(a) * d * 1.4, y + Math.sin(a) * d, (3 + (i % 3)) * s, clamp(1 - lt / 2.4) * (1 - leave));
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
