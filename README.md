@@ -17,6 +17,7 @@ A second, cheerful MacBook wallpaper. A grumpy rain cloud drifts toward a smilin
 
 | File | What it is |
 | --- | --- |
-| `smile/index.html` | The live animated version. |
+| `smile/index.html` | The live animated version. Add `?story` to the URL for the Story layout. |
 | `smile/smile-macbook-2560x1600.mp4` | A 16-second looping video at MacBook M1 screen size. |
-| `smile/smile-macbook-still.jpg` | A still image. |
+| `smile/smile-story-1080x1920.mp4` | A 16-second Instagram Story video (also works as a phone wallpaper). The quote appears word by word. |
+| `smile/smile-macbook-still.jpg`, `smile/smile-story-still.jpg` | Still images of each version. |
